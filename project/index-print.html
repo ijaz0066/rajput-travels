@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rajput Travels — Print</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F2EBDD;
+    --cream-2: #E9E0CC;
+    --paper: #FAF6EC;
+    --ink: #14110D;
+    --ink-2: #2B2620;
+    --muted: #6B6258;
+    --rule: rgba(20,17,13,0.18);
+    --accent: #6B2024;
+    --accent-2: #8A2B30;
+    --sage: #6F7B65;
+    --gold: #B0892C;
+  }
+  html, body { margin: 0; padding: 0; background: #f0eee9; }
+  body { font-family: 'Geist', system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .rt-paper { background: var(--paper); color: var(--ink); height: 100%; width: 100%; overflow: hidden; }
+  .rt-cream { background: var(--cream); color: var(--ink); height: 100%; width: 100%; overflow: hidden; }
+  .rt-ink { background: var(--ink); color: var(--cream); height: 100%; width: 100%; overflow: hidden; }
+
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+  .sans { font-family: 'Geist', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "tnum" 1; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .hairline { border-top: 1px solid var(--rule); }
+  .hairline-b { border-bottom: 1px solid var(--rule); }
+
+  .ph {
+    background:
+      repeating-linear-gradient(135deg, rgba(20,17,13,0.06) 0 1px, transparent 1px 8px),
+      var(--cream-2);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 8px;
+    border: 1px solid var(--rule);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 0;
+    font-family: 'Geist', sans-serif; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--ink); background: transparent; color: var(--ink);
+    cursor: pointer;
+  }
+  .btn-fill { background: var(--ink); color: var(--cream); }
+  .btn-accent { background: var(--accent); color: var(--cream); border-color: var(--accent); }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .field .val { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ink); }
+
+  .stub {
+    background-image: radial-gradient(circle, var(--rule) 1px, transparent 1.2px);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: center;
+    height: 1px;
+  }
+
+  /* Print page setup — landscape, one artboard per page */
+  @page { size: 1440px 1100px; margin: 0; }
+  body { background: #fff; }
+  .page {
+    width: 1440px;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: var(--paper);
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page.mobile {
+    width: 1440px;
+    background: #f0eee9;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 0;
+  }
+  .page.mobile .phone {
+    width: 390px;
+    height: 800px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.10);
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .page-label {
+    width: 1440px;
+    padding: 12px 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    background: #f0eee9;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none !important; }
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="screens-home.jsx"></script>
+<script type="text/babel" src="screens-booking.jsx"></script>
+<script type="text/babel" src="screens-info.jsx"></script>
+
+<script type="text/babel">
+function Page({ label, children, height }) {
+  return (
+    <>
+      <div className="page-label">
+        <span>{label}</span>
+        <span>RAJPUT TRAVELS · 2026</span>
+      </div>
+      <div className="page" style={{ height: height || 'auto' }}>{children}</div>
+    </>
+  );
+}
+
+function MobilePage({ label, children }) {
+  return (
+    <>
+      <div className="page-label">
+        <span>{label}</span>
+        <span>RAJPUT TRAVELS · 2026 · MOBILE</span>
+      </div>
+      <div className="page mobile" style={{ height: 920 }}>
+        <div className="phone">{children}</div>
+      </div>
+    </>
+  );
+}
+
+function PrintApp() {
+  return (
+    <div>
+      <Page label="01 · HOME — A · EDITORIAL POSTER"><HomeA /></Page>
+      <Page label="02 · HOME — B · DEPARTURE BOARD"><HomeB /></Page>
+      <Page label="03 · HOME — C · TICKET STUB"><HomeC /></Page>
+      <MobilePage label="04 · HOME — MOBILE"><HomeMobile /></MobilePage>
+      <Page label="05 · BOOKING — SEARCH RESULTS"><SearchResults /></Page>
+      <Page label="06 · BOOKING — CHOOSE SEAT"><SeatSelection /></Page>
+      <Page label="07 · BOOKING — PASSENGER & PAYMENT"><Checkout /></Page>
+      <Page label="08 · BOOKING — CONFIRMATION"><Confirmation /></Page>
+      <MobilePage label="09 · BOOKING — MOBILE SEAT"><SeatMobile /></MobilePage>
+      <MobilePage label="10 · BOOKING — MOBILE CONFIRMED"><ConfirmMobile /></MobilePage>
+      <Page label="11 · INFO — SCHEDULE"><Schedule /></Page>
+      <Page label="12 · INFO — FARES"><Fares /></Page>
+      <Page label="13 · INFO — ABOUT"><About /></Page>
+      <Page label="14 · INFO — CONTACT & FAQ"><Contact /></Page>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<PrintApp />);
+
+// Auto-print after fonts + JSX render settle
+(async () => {
+  try { await document.fonts.ready; } catch(e) {}
+  setTimeout(() => window.print(), 1200);
+})();
+</script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

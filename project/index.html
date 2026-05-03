@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rajput Travels — Design Review</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F2EBDD;
+    --cream-2: #E9E0CC;
+    --paper: #FAF6EC;
+    --ink: #14110D;
+    --ink-2: #2B2620;
+    --muted: #6B6258;
+    --hairline: #1a160f;
+    --rule: rgba(20,17,13,0.18);
+    --accent: #6B2024;
+    --accent-2: #8A2B30;
+    --sage: #6F7B65;
+    --gold: #B0892C;
+  }
+  html, body { margin: 0; padding: 0; background: #f0eee9; }
+  body { font-family: 'Geist', system-ui, sans-serif; color: var(--ink); }
+
+  /* Reusable artboard styles */
+  .rt-paper { background: var(--paper); color: var(--ink); height: 100%; width: 100%; overflow: hidden; }
+  .rt-cream { background: var(--cream); color: var(--ink); height: 100%; width: 100%; overflow: hidden; }
+  .rt-ink { background: var(--ink); color: var(--cream); height: 100%; width: 100%; overflow: hidden; }
+
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+  .sans { font-family: 'Geist', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "tnum" 1; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .hairline { border-top: 1px solid var(--rule); }
+  .hairline-b { border-bottom: 1px solid var(--rule); }
+
+  /* Photo placeholder — diagonal stripes */
+  .ph {
+    background:
+      repeating-linear-gradient(135deg, rgba(20,17,13,0.06) 0 1px, transparent 1px 8px),
+      var(--cream-2);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 8px;
+    border: 1px solid var(--rule);
+  }
+  .ph-dark {
+    background:
+      repeating-linear-gradient(135deg, rgba(242,235,221,0.08) 0 1px, transparent 1px 8px),
+      #1f1c17;
+    color: rgba(242,235,221,0.55);
+  }
+
+  /* Thin button */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 0;
+    font-family: 'Geist', sans-serif; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--ink); background: transparent; color: var(--ink);
+    cursor: pointer;
+  }
+  .btn-fill { background: var(--ink); color: var(--cream); }
+  .btn-accent { background: var(--accent); color: var(--cream); border-color: var(--accent); }
+
+  /* Inputs */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .field .val { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ink); }
+
+  /* Subtle dotted divider for ticket stub */
+  .stub {
+    background-image: radial-gradient(circle, var(--rule) 1px, transparent 1.2px);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: center;
+    height: 1px;
+  }
+
+  /* Tweak overlays (palette/density swap classes applied to artboards) */
+  .pal-navy { --accent: #1F3A5F; --accent-2: #2B4D7A; }
+  .pal-forest { --accent: #2C4A3B; --accent-2: #3A5F4D; --sage: #6F7B65; }
+  .pal-mono { --accent: #14110D; --accent-2: #2B2620; }
+  .pal-oxblood { /* default */ }
+
+  .density-compact { font-size: 14px; }
+  .density-spacious { font-size: 17px; }
+
+  .type-editorial { } /* default Cormorant + Geist */
+  .type-swiss .serif { font-family: 'Geist', sans-serif; font-weight: 500; letter-spacing: -0.02em; }
+  .type-swiss .serif.allow-serif { font-family: 'Cormorant Garamond', serif; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="screens-home.jsx"></script>
+<script type="text/babel" src="screens-booking.jsx"></script>
+<script type="text/babel" src="screens-info.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
